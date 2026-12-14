@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Vidyakalvi Academy — Parent & Tutor Portals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --indigo: #1d4ed8;
+      --indigo-dark: #1e40af;
+      --indigo-light: #eff6ff;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-light: #f0fdfa;
+      --gold: #b45309;
+      --gold-bg: #fffbeb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #059669;
+      --radius: 14px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Brand Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 16px 56px;
+      text-align: center;
+      position: relative;
+    }
+    .hero.tutor-theme {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #0f766e 100%);
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      font-size: clamp(1.5rem, 4vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      margin: -34px auto 48px;
+      padding: 0 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Portal Switcher */
+    .portal-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .portal-switcher.hidden { display: none; }
+    .portal-tab {
+      border: none;
+      background: transparent;
+      padding: 13px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .portal-tab span.tab-sub {
+      font-size: 0.73rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+    .portal-tab:hover { background: #f8fafc; color: var(--text); }
+    .portal-tab.active-parent {
+      background: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+    .portal-tab.active-tutor {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+
+    /* Preview Mode Alert */
+    .preview-banner {
+      background: var(--gold-bg);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      margin-bottom: 16px;
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .preview-banner.show { display: flex; }
+    .preview-banner strong { color: #78350f; }
+
+    /* Sticky Progress Bar */
+    .progress-wrap {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-soft);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--indigo);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .tutor-mode .progress-fill { background: var(--teal); }
+
+    /* Card & Sections */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 26px 24px 30px;
+    }
+    @media (max-width: 560px) {
+      .card { padding: 20px 16px 24px; }
+    }
+
+    .portal-panel { display: none; }
+    .portal-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-block {
+      padding-top: 22px;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .section-block:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--indigo-light);
+      color: var(--indigo);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tutor-mode .sec-num {
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      margin-bottom: 6px;
+    }
+    .req { color: var(--danger); margin-left: 2px; }
+    .hint {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .tutor-mode input:focus,
+    .tutor-mode select:focus,
+    .tutor-mode textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    /* Pill / Chip Selectors */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-option {
+      position: relative;
+      cursor: pointer;
+    }
+    .pill-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pill-option span {
+      display: inline-block;
+      padding: 8px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      background: #ffffff;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .pill-option:hover span { border-color: #94a3b8; background: #f8fafc; }
+    .pill-option input:checked + span {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.24);
+    }
+    .tutor-mode .pill-option input:checked + span {
+      background: var(--teal);
+      border-color: var(--teal);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.24);
+    }
+
+    /* Mode Cards */
+    .mode-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .mode-cards { grid-template-columns: 1fr; }
+    }
+    .mode-card { position: relative; cursor: pointer; }
+    .mode-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .mode-card-body {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 12px;
+      background: #ffffff;
+      transition: all 0.18s ease;
+      height: 100%;
+    }
+    .mode-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .mode-card-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .mode-card input:checked + .mode-card-body {
+      border-color: var(--indigo);
+      background: var(--indigo-light);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
+    }
+    .tutor-mode .mode-card input:checked + .mode-card-body {
+      border-color: var(--teal);
+      background: var(--teal-light);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+    }
+
+    /* Conditional Box */
+    .conditional-box {
+      display: none;
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0 16px;
+    }
+    .tutor-mode .conditional-box { border-color: #5eead4; background: #f0fdfa; }
+    .conditional-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .conditional-box-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      margin-bottom: 8px;
+    }
+    .tutor-mode .conditional-box-title { color: var(--teal-dark); }
+
+    /* Policy Box */
+    .policy-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .tutor-mode .policy-box {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      border-left-color: var(--teal);
+    }
+    .policy-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .policy-box ul {
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: #1e293b;
+    }
+    .policy-box li { margin-bottom: 6px; }
+
+    /* Agreement Checkbox */
+    .agree-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .agree-box input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--indigo);
+      flex-shrink: 0;
+    }
+    .tutor-mode .agree-box input { accent-color: var(--teal); }
+
+    /* Signature Preview */
+    .sig-preview {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sig-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: #1e3a8a;
+      line-height: 1.1;
+    }
+    .sig-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--indigo);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.1s ease;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .tutor-mode .btn-primary { background: var(--teal); }
+    .tutor-mode .btn-primary:hover { background: var(--teal-dark); }
+
+    .btn-secondary {
+      padding: 11px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    .form-error {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .form-error.show { display: block; }
+
+    /* Receipt Screen */
+    .receipt-view {
+      display: none;
+      text-align: left;
+    }
+    .receipt-view.show { display: block; animation: fadeIn 0.25s ease; }
+    .receipt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .receipt-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .receipt-header h2 { font-size: 1.3rem; font-weight: 800; color: var(--navy); }
+    .receipt-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.87rem;
+    }
+    .receipt-table tr { border-bottom: 1px solid #f1f5f9; }
+    .receipt-table th {
+      text-align: left;
+      padding: 8px 10px 8px 0;
+      color: var(--muted);
+      font-weight: 600;
+      width: 38%;
+      vertical-align: top;
+    }
+    .receipt-table td {
+      padding: 8px 0;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    .share-strip {
+      margin-top: 10px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .copy-chip {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy-soft);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copy-chip:hover { background: #f8fafc; }
+
+    /* Print Styles */
+    @media print {
+      body { background: #ffffff; }
+      .hero { background: #ffffff !important; color: #0f172a !important; padding: 12px 0; border-bottom: 2px solid #0f172a; }
+      .hero p, .brand-pill { color: #334155 !important; border-color: #cbd5e1 !important; }
+      .portal-switcher, .progress-wrap, .preview-banner, .receipt-actions, .footer { display: none !important; }
+      .container { margin: 12px auto; max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero" id="heroBanner">
+    <div class="brand-pill">Vidyakalvi Academy &bull; From Dizee Doodle</div>
+    <h1 id="heroTitle">Student Admission Portal</h1>
+    <p id="heroSubtitle">Online Classes &amp; 1-on-1 Home Tuition &bull; CBSE, ICSE/ISC &amp; State Board (Classes 1–12)</p>
+  </header>
+
+  <main class="container" id="mainContainer">
+
+    <!-- Portal Switcher -->
+    <nav class="portal-switcher" id="portalSwitcher" aria-label="Choose Portal">
+      <button type="button" class="portal-tab active-parent" id="tabParent" onclick="switchPortal('parents')">
+        <span>Parent &amp; Student Portal</span>
+        <span class="tab-sub">Confirm Admission &amp; Schedule</span>
+      </button>
+      <button type="button" class="portal-tab" id="tabTutor" onclick="switchPortal('tutors')">
+        <span>Tutor Portal</span>
+        <span class="tab-sub">Apply as Online / Home Tutor</span>
+      </button>
+    </nav>
+
+    <!-- Preview Mode Alert (auto-hides once real Web3Forms Access Key is added) -->
+    <div class="preview-banner" id="previewBanner">
+      <div>
+        <strong>Preview Mode Active:</strong> Forms work locally for testing right now. To send submissions directly to your Gmail inbox, paste your free key from <strong>web3forms.com</strong> into <code>WEB3FORMS_ACCESS_KEY</code> inside <code>index.html</code>.
+      </div>
+    </div>
+
+    <!-- Sticky Progress Bar -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-top">
+        <span id="progressLabel">Admission Form Progress</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="card">
+
+      <!-- ========================================================= -->
+      <!-- PORTAL 1: PARENT & STUDENT ADMISSION FORM                 -->
+      <!-- ========================================================= -->
+      <section id="portalParents" class="portal-panel active">
+        <form id="parentForm" novalidate>
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+          <!-- Section 01 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">01</span>
+              <h2>Student Details</h2>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="pStudentName">Student's Full Name <span class="req">*</span></label>
+                <input type="text" id="pStudentName" required placeholder="Enter student's full name" />
+              </div>
+              <div class="field">
+                <label for="pClass">Class / Grade <span class="req">*</span></label>
+                <select id="pClass" required>
+                  <option value="">Select Class</option>
+                  <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+                  <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+                  <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+                  <option>Class 10</option><option>Class 11</option><option>Class 12</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Education Board <span class="req">*</span></label>
+              <div class="pill-group" id="pBoardGroup">
+                <label class="pill-option"><input type="radio" name="pBoard" value="CBSE" required /><span>CBSE</span></label>
+                <label class="pill-option"><input type="radio" name="pBoard" value="ICSE / ISC" /><span>ICSE / ISC</span></label>
+                <label class="pill-option"><input type="radio" name="pBoard" value="Tamil Nadu State Board" /><span>State Board</span></label>
+                <label class="pill-option"><input type="radio" name="pBoard" value="IB / IGCSE" /><span>IB / IGCSE</span></label>
+                <label class="pill-option"><input type="radio" name="pBoard" value="Other" /><span>Other</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pSchool">School Name <span class="req">*</span></label>
+              <input type="text" id="pSchool" required placeholder="Current school name" />
+            </div>
+          </div>
+
+          <!-- Section 02 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">02</span>
+              <h2>Residential Address</h2>
+            </div>
+
+            <div class="field">
+              <label for="pAddressLine">Door / Flat No., Apartment &amp; Street Name <span class="req">*</span></label>
+              <input type="text" id="pAddressLine" required placeholder="e.g. Flat 2B, Lakshmi Enclave, 2nd Main Road" />
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="pArea">Area / Locality <span class="req">*</span></label>
+                <input type="text" id="pArea" required placeholder="e.g. Nanganallur / Kovilambakkam" />
+              </div>
+              <div class="field">
+                <label for="pCity">City <span class="req">*</span></label>
+                <input type="text" id="pCity" required value="Chennai" placeholder="City" />
+              </div>
+              <div class="field">
+                <label for="pPincode">Pincode <span class="req">*</span></label>
+                <input type="tel" id="pPincode" required maxlength="6" placeholder="600xxx" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pLandmark">Nearby Landmark (Optional)</label>
+              <input type="text" id="pLandmark" placeholder="Helpful for Home Tuition tutor visits" />
+            </div>
+          </div>
+
+          <!-- Section 03 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">03</span>
+              <h2>Tuition Mode, Subjects &amp; Schedule</h2>
+            </div>
+
+            <div class="field">
+              <label>Preferred Learning Mode <span class="req">*</span></label>
+              <div class="mode-cards">
+                <label class="mode-card">
+                  <input type="radio" name="pMode" value="Online (1-on-1)" required checked />
+                  <div class="mode-card-body">
+                    <div class="mode-card-title">Online (1-on-1)</div>
+                    <div class="mode-card-desc">Personal live online sessions</div>
+                  </div>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="pMode" value="Online (Small Group)" />
+                  <div class="mode-card-body">
+                    <div class="mode-card-title">Online (Small Group)</div>
+                    <div class="mode-card-desc">Interactive focused batch</div>
+                  </div>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="pMode" value="Home Tuition (1-on-1 at Home)" />
+                  <div class="mode-card-body">
+                    <div class="mode-card-title">Home Tuition</div>
+                    <div class="mode-card-desc">Verified tutor visits your home</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional: Home Tuition Preferences -->
+            <div class="conditional-box" id="homeTuitionBox">
+              <div class="conditional-box-title">Home Tuition Preferences</div>
+              <p class="hint" style="margin:0 0 10px; color:#1e3a8a;">
+                The residential address entered in Section 02 will be used for tutor visits.
+              </p>
+              <div class="field" style="margin-bottom:0;">
+                <label for="pTutorPref">Tutor Preference</label>
+                <select id="pTutorPref">
+                  <option value="No Preference">No Preference (Best Qualified Tutor)</option>
+                  <option value="Female Tutor Preferred">Female Tutor Preferred</option>
+                  <option value="Male Tutor Preferred">Male Tutor Preferred</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Conditional: Online Device -->
+            <div class="field" id="onlineDeviceWrap">
+              <label for="pDevice">Student's Primary Device for Online Class</label>
+              <select id="pDevice">
+                <option value="Laptop / Desktop">Laptop / Desktop</option>
+                <option value="Tablet / iPad">Tablet / iPad</option>
+                <option value="Smartphone">Smartphone</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Subjects Enrolled <span class="req">*</span></label>
+              <div class="pill-group" id="pSubjectsGroup">
+                <label class="pill-option"><input type="checkbox" value="Mathematics" /><span>Mathematics</span></label>
+                <label class="pill-option"><input type="checkbox" value="Science (Phy/Chem/Bio)" /><span>Science</span></label>
+                <label class="pill-option"><input type="checkbox" value="Physics" /><span>Physics</span></label>
+                <label class="pill-option"><input type="checkbox" value="Chemistry" /><span>Chemistry</span></label>
+                <label class="pill-option"><input type="checkbox" value="Biology" /><span>Biology</span></label>
+                <label class="pill-option"><input type="checkbox" value="English" /><span>English</span></label>
+                <label class="pill-option"><input type="checkbox" value="Social Science" /><span>Social Science</span></label>
+                <label class="pill-option"><input type="checkbox" value="Tamil" /><span>Tamil</span></label>
+                <label class="pill-option"><input type="checkbox" value="Hindi" /><span>Hindi</span></label>
+                <label class="pill-option"><input type="checkbox" value="Sanskrit" /><span>Sanskrit</span></label>
+                <label class="pill-option"><input type="checkbox" value="Computer Science / AI" /><span>Computer / AI</span></label>
+                <label class="pill-option"><input type="checkbox" value="All Subjects" /><span>All Subjects</span></label>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="pTimings">Confirmed Days &amp; Timings <span class="req">*</span></label>
+                <input type="text" id="pTimings" required placeholder="e.g. Mon–Fri, 6–7 PM" />
+              </div>
+              <div class="field">
+                <label for="pStartDate">Class Start Date <span class="req">*</span></label>
+                <input type="date" id="pStartDate" required />
+              </div>
+              <div class="field">
+                <label for="pMonthlyFee">Agreed Monthly Fee (₹) <span class="req">*</span></label>
+                <input type="number" id="pMonthlyFee" required min="1" placeholder="e.g. 3000" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 04 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">04</span>
+              <h2>Parent / Guardian Contact</h2>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="pParentName">Parent / Guardian Full Name <span class="req">*</span></label>
+                <input type="text" id="pParentName" required placeholder="Full name" />
+              </div>
+              <div class="field">
+                <label for="pWhatsapp">Primary WhatsApp Number <span class="req">*</span></label>
+                <input type="tel" id="pWhatsapp" required placeholder="10-digit WhatsApp number" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="pAltPhone">Alternate Mobile Number</label>
+                <input type="tel" id="pAltPhone" placeholder="Optional" />
+              </div>
+              <div class="field">
+                <label for="pEmail">Email Address (for notes &amp; receipts)</label>
+                <input type="email" id="pEmail" placeholder="Optional" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pNotes">Learning Goals / Special Notes (Optional)</label>
+              <textarea id="pNotes" placeholder="Mention weak topics, upcoming exams, or any preferences"></textarea>
+            </div>
+          </div>
+
+          <!-- Section 05 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">05</span>
+              <h2>Monthly Fee Policy &amp; Agreement</h2>
+            </div>
+
+            <div class="policy-box">
+              <h3>Vidyakalvi Academy — Monthly Fee &amp; Class Policy</h3>
+              <ul>
+                <li><strong>Fee Due Date:</strong> Monthly tuition fees must be paid <strong>before the 3rd class taken each month</strong>.</li>
+                <li><strong>Payment Mode:</strong> Accepted via UPI / Bank Transfer. Please share the payment screenshot on WhatsApp for confirmation.</li>
+                <li><strong>Continuity:</strong> If monthly fees are not received before the 3rd class of the month, upcoming classes will be paused until payment is cleared.</li>
+                <li><strong>Rescheduling:</strong> Please inform at least 4 hours in advance if a scheduled class needs to be rescheduled.</li>
+              </ul>
+            </div>
+
+            <label class="agree-box">
+              <input type="checkbox" id="pConsent" required />
+              <span>I confirm the above details and agree to all Vidyakalvi Academy terms, including paying the monthly fee before the 3rd class taken each month. <span class="req">*</span></span>
+            </label>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="pSignature">Parent / Guardian Digital Signature (Type Full Name) <span class="req">*</span></label>
+                <input type="text" id="pSignature" required placeholder="Type your full name to sign" />
+                <div class="sig-preview">
+                  <span class="sig-text" id="pSigPreview">Your signature</span>
+                  <span class="sig-label">Digital Sign</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pDate">Agreement Date <span class="req">*</span></label>
+                <input type="date" id="pDate" required />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="pSubmitBtn">Confirm Student Admission</button>
+          <div class="form-error" id="pError"></div>
+        </form>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PORTAL 2: TUTOR REGISTRATION & ONBOARDING FORM            -->
+      <!-- ========================================================= -->
+      <section id="portalTutors" class="portal-panel tutor-mode">
+        <form id="tutorForm" novalidate>
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+          <!-- Section 01 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">01</span>
+              <h2>Tutor Personal Details</h2>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="tFullName">Tutor's Full Name <span class="req">*</span></label>
+                <input type="text" id="tFullName" required placeholder="Enter your full name" />
+              </div>
+              <div class="field">
+                <label for="tWhatsapp">WhatsApp / Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="tWhatsapp" required placeholder="10-digit WhatsApp number" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="tEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="tEmail" required placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <label for="tLocation">Current Residential Area &amp; City <span class="req">*</span></label>
+                <input type="text" id="tLocation" required placeholder="e.g. Adyar / Pallikaranai, Chennai" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 02 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">02</span>
+              <h2>Qualifications &amp; Experience</h2>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="tQualification">Highest Qualification &amp; Specialization <span class="req">*</span></label>
+                <input type="text" id="tQualification" required placeholder="e.g. B.E. ECE / M.Sc. Physics / B.Ed." />
+              </div>
+              <div class="field">
+                <label for="tExperience">Teaching Experience <span class="req">*</span></label>
+                <select id="tExperience" required>
+                  <option value="">Select Experience</option>
+                  <option>Fresher (Passionate to Teach)</option>
+                  <option>Less than 1 Year</option>
+                  <option>1 – 2 Years</option>
+                  <option>3 – 5 Years</option>
+                  <option>5+ Years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tStatus">Current Profession / Status <span class="req">*</span></label>
+              <select id="tStatus" required>
+                <option value="">Select Current Status</option>
+                <option>College Student (UG / PG)</option>
+                <option>Full-Time Private Tutor</option>
+                <option>School / College Faculty</option>
+                <option>Working Professional (Part-Time Tutor)</option>
+                <option>Homemaker / Independent Educator</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Section 03 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">03</span>
+              <h2>Teaching Preferences</h2>
+            </div>
+
+            <div class="field">
+              <label>Preferred Mode of Teaching <span class="req">*</span></label>
+              <div class="mode-cards">
+                <label class="mode-card">
+                  <input type="radio" name="tMode" value="Online Classes Only" required checked />
+                  <div class="mode-card-body">
+                    <div class="mode-card-title">Online Only</div>
+                    <div class="mode-card-desc">Teach remotely from home</div>
+                  </div>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="tMode" value="Home Tuition Only" />
+                  <div class="mode-card-body">
+                    <div class="mode-card-title">Home Tuition Only</div>
+                    <div class="mode-card-desc">Visit student's residence</div>
+                  </div>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="tMode" value="Both Online & Home Tuition" />
+                  <div class="mode-card-body">
+                    <div class="mode-card-title">Both Modes</div>
+                    <div class="mode-card-desc">Online &amp; nearby home visits</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional: Tutor Home Travel Preferences -->
+            <div class="conditional-box" id="tutorTravelBox">
+              <div class="conditional-box-title">Home Tuition Travel Preferences</div>
+              <div class="grid-2">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="tTravelAreas">Preferred Localities You Can Travel To</label>
+                  <input type="text" id="tTravelAreas" placeholder="e.g. Nanganallur, Kovilambakkam, Velachery" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="tTransport">Own Two-Wheeler / Transport?</label>
+                  <select id="tTransport">
+                    <option value="Yes">Yes</option>
+                    <option value="Public Transport">Public Transport</option>
+                    <option value="Nearby Walking Distance Only">Nearby Walking Distance Only</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Boards Comfortable Teaching <span class="req">*</span></label>
+              <div class="pill-group" id="tBoardsGroup">
+                <label class="pill-option"><input type="checkbox" value="CBSE" /><span>CBSE</span></label>
+                <label class="pill-option"><input type="checkbox" value="ICSE / ISC" /><span>ICSE / ISC</span></label>
+                <label class="pill-option"><input type="checkbox" value="State Board" /><span>State Board</span></label>
+                <label class="pill-option"><input type="checkbox" value="IB / IGCSE" /><span>IB / IGCSE</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Classes Comfortable Teaching <span class="req">*</span></label>
+              <div class="pill-group" id="tGradesGroup">
+                <label class="pill-option"><input type="checkbox" value="Classes 1–5" /><span>Classes 1–5</span></label>
+                <label class="pill-option"><input type="checkbox" value="Classes 6–8" /><span>Classes 6–8</span></label>
+                <label class="pill-option"><input type="checkbox" value="Classes 9–10" /><span>Classes 9–10</span></label>
+                <label class="pill-option"><input type="checkbox" value="Classes 11–12" /><span>Classes 11–12</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Subjects You Can Teach <span class="req">*</span></label>
+              <div class="pill-group" id="tSubjectsGroup">
+                <label class="pill-option"><input type="checkbox" value="Mathematics" /><span>Mathematics</span></label>
+                <label class="pill-option"><input type="checkbox" value="Physics" /><span>Physics</span></label>
+                <label class="pill-option"><input type="checkbox" value="Chemistry" /><span>Chemistry</span></label>
+                <label class="pill-option"><input type="checkbox" value="Biology" /><span>Biology</span></label>
+                <label class="pill-option"><input type="checkbox" value="General Science" /><span>General Science</span></label>
+                <label class="pill-option"><input type="checkbox" value="English" /><span>English</span></label>
+                <label class="pill-option"><input type="checkbox" value="Social Science" /><span>Social Science</span></label>
+                <label class="pill-option"><input type="checkbox" value="Tamil" /><span>Tamil</span></label>
+                <label class="pill-option"><input type="checkbox" value="Hindi" /><span>Hindi</span></label>
+                <label class="pill-option"><input type="checkbox" value="Sanskrit" /><span>Sanskrit</span></label>
+                <label class="pill-option"><input type="checkbox" value="Computer Science / AI" /><span>Computer / AI</span></label>
+                <label class="pill-option"><input type="checkbox" value="All Primary Subjects" /><span>All Primary</span></label>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="tAvailability">Available Days &amp; Time Slots <span class="req">*</span></label>
+                <input type="text" id="tAvailability" required placeholder="e.g. Weekdays 5–9 PM, Weekends" />
+              </div>
+              <div class="field">
+                <label for="tExpectedPay">Expected Pay (₹ per Hour / Month) <span class="req">*</span></label>
+                <input type="text" id="tExpectedPay" required placeholder="e.g. ₹350/hr or ₹4000/month" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 04 -->
+          <div class="section-block">
+            <div class="section-head">
+              <span class="sec-num">04</span>
+              <h2>Demo Session &amp; Tutor Onboarding Agreement</h2>
+            </div>
+
+            <div class="field">
+              <label for="tBio">Brief Teaching Background / Strengths (Optional)</label>
+              <textarea id="tBio" placeholder="Share your teaching style, exam prep experience, or languages spoken"></textarea>
+            </div>
+
+            <div class="policy-box">
+              <h3>Vidyakalvi Academy — Tutor Onboarding Guidelines</h3>
+              <ul>
+                <li>Shortlisted applicants will be invited for a brief 15–20 minute demo session on WhatsApp / Google Meet.</li>
+                <li>Tutors are expected to maintain punctuality, clear communication with parents, and consistent lesson progress.</li>
+                <li>All student and parent contact details shared by Vidyakalvi Academy are strictly for academy classes.</li>
+              </ul>
+            </div>
+
+            <label class="agree-box">
+              <input type="checkbox" id="tConsent" required />
+              <span>I confirm the above details are accurate and agree to the Vidyakalvi Academy tutor onboarding guidelines. <span class="req">*</span></span>
+            </label>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="tSignature">Tutor Digital Signature (Type Full Name) <span class="req">*</span></label>
+                <input type="text" id="tSignature" required placeholder="Type your full name to sign" />
+                <div class="sig-preview">
+                  <span class="sig-text" id="tSigPreview">Your signature</span>
+                  <span class="sig-label">Digital Sign</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="tDate">Application Date <span class="req">*</span></label>
+                <input type="date" id="tDate" required />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="tSubmitBtn">Submit Tutor Application</button>
+          <div class="form-error" id="tError"></div>
+        </form>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CONFIRMATION RECEIPT VIEW                                 -->
+      <!-- ========================================================= -->
+      <section id="receiptView" class="receipt-view">
+        <div class="receipt-badge" id="receiptBadge">&#10003; Submission Confirmed</div>
+        <div class="receipt-header">
+          <h2 id="receiptTitle">Enrollment Confirmation Receipt</h2>
+          <div class="receipt-meta" id="receiptMeta"></div>
+        </div>
+        <table class="receipt-table" id="receiptTable"></table>
+        <div class="policy-box" id="receiptNote"></div>
+        <div class="receipt-actions">
+          <button type="button" class="btn-primary" style="width:auto;" onclick="window.print()">Print / Save PDF Receipt</button>
+          <button type="button" class="btn-secondary" onclick="resetToForm()">Submit Another Entry</button>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <div>&copy; <span id="yearNow"></span> Vidyakalvi Academy (from Dizee Doodle) &bull; All rights reserved.</div>
+      <div class="share-strip" id="shareStrip">
+        <button type="button" class="copy-chip" onclick="copyPortalLink('parents', this)">Copy Parent Link</button>
+        <button type="button" class="copy-chip" onclick="copyPortalLink('tutors', this)">Copy Tutor Link</button>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Paste your free Web3Forms Access Key below to receive
+    // all Parent Admissions & Tutor Applications directly in your Gmail inbox.
+    // Get your free key at: https://web3forms.com
+    // =========================================================================
+    const WEB3FORMS_ACCESS_KEY = "626b54f0-8837-4b63-bf7b-a27b200e1675";
+
+    const isPreviewMode = !WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes("ACCESS_KEY");
+    let activePortal = "parents";
+
+    // Initialization
+    document.addEventListener("DOMContentLoaded", () => {
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+      document.getElementById("pDate").value = today;
+      document.getElementById("tDate").value = today;
+
+      if (isPreviewMode) {
+        document.getElementById("previewBanner").classList.add("show");
+      }
+
+      // Check URL hash or query param for direct portal routing
+      // Supports: #parents, #tutors, ?portal=parents, ?portal=tutors, and optional &single=1 to hide switcher
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      const target = (params.get("portal") || hash || "parents").toLowerCase();
+
+      if (params.get("single") === "1") {
+        document.getElementById("portalSwitcher").classList.add("hidden");
+        document.getElementById("shareStrip").style.display = "none";
+      }
+
+      switchPortal(target === "tutors" || target === "tutor" ? "tutors" : "parents", false);
+
+      bindModeToggles();
+      bindSignatures();
+      bindProgressTrackers();
+      bindFormSubmissions();
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      if (hash === "tutors" || hash === "tutor") switchPortal("tutors", false);
+      if (hash === "parents" || hash === "parent") switchPortal("parents", false);
+    });
+
+    function switchPortal(portal, updateHash = true) {
+      activePortal = portal === "tutors" ? "tutors" : "parents";
+
+      // Reset receipt if currently visible
+      document.getElementById("receiptView").classList.remove("show");
+      document.getElementById("progressWrap").style.display = "block";
+
+      const pPanel = document.getElementById("portalParents");
+      const tPanel = document.getElementById("portalTutors");
+      const tabP = document.getElementById("tabParent");
+      const tabT = document.getElementById("tabTutor");
+      const hero = document.getElementById("heroBanner");
+      const progressWrap = document.getElementById("progressWrap");
+
+      if (activePortal === "parents") {
+        pPanel.classList.add("active");
+        tPanel.classList.remove("active");
+        tabP.className = "portal-tab active-parent";
+        tabT.className = "portal-tab";
+        hero.classList.remove("tutor-theme");
+        progressWrap.classList.remove("tutor-mode");
+        document.getElementById("heroTitle").textContent = "Student Admission Portal";
+        document.getElementById("heroSubtitle").textContent =
+          "Online Classes & 1-on-1 Home Tuition • CBSE, ICSE/ISC & State Board (Classes 1–12)";
+        document.getElementById("progressLabel").textContent = "Parent Admission Progress";
+        if (updateHash) history.replaceState(null, "", "#parents");
+      } else {
+        tPanel.classList.add("active");
+        pPanel.classList.remove("active");
+        tabT.className = "portal-tab active-tutor";
+        tabP.className = "portal-tab";
+        hero.classList.add("tutor-theme");
+        progressWrap.classList.add("tutor-mode");
+        document.getElementById("heroTitle").textContent = "Tutor Registration Portal";
+        document.getElementById("heroSubtitle").textContent =
+          "Join Vidyakalvi Academy as an Online or Home Tuition Educator (Classes 1–12)";
+        document.getElementById("progressLabel").textContent = "Tutor Application Progress";
+        if (updateHash) history.replaceState(null, "", "#tutors");
+      }
+
+      updateProgress();
+    }
+
+    function bindModeToggles() {
+      // Parent form: Online vs Home Tuition toggle
+      document.querySelectorAll('input[name="pMode"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const isHome = radio.value.toLowerCase().includes("home");
+          document.getElementById("homeTuitionBox").classList.toggle("show", isHome);
+          document.getElementById("onlineDeviceWrap").style.display = isHome ? "none" : "block";
+        });
+      });
+
+      // Tutor form: Online vs Home Tuition toggle
+      document.querySelectorAll('input[name="tMode"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const needsTravel = radio.value.toLowerCase().includes("home") || radio.value.toLowerCase().includes("both");
+          document.getElementById("tutorTravelBox").classList.toggle("show", needsTravel);
+        });
+      });
+    }
+
+    function bindSignatures() {
+      const pSig = document.getElementById("pSignature");
+      const pPrev = document.getElementById("pSigPreview");
+      pSig.addEventListener("input", () => {
+        pPrev.textContent = pSig.value.trim() || "Your signature";
+      });
+
+      const tSig = document.getElementById("tSignature");
+      const tPrev = document.getElementById("tSigPreview");
+      tSig.addEventListener("input", () => {
+        tPrev.textContent = tSig.value.trim() || "Your signature";
+      });
+    }
+
+    function bindProgressTrackers() {
+      document.getElementById("parentForm").addEventListener("input", updateProgress);
+      document.getElementById("parentForm").addEventListener("change", updateProgress);
+      document.getElementById("tutorForm").addEventListener("input", updateProgress);
+      document.getElementById("tutorForm").addEventListener("change", updateProgress);
+    }
+
+    function updateProgress() {
+      let filled = 0;
+      let total = 0;
+
+      if (activePortal === "parents") {
+        const reqIds = [
+          "pStudentName", "pClass", "pSchool", "pAddressLine", "pArea",
+          "pCity", "pPincode", "pTimings", "pStartDate", "pMonthlyFee",
+          "pParentName", "pWhatsapp", "pSignature", "pDate"
+        ];
+        total = reqIds.length + 3; // + Board, Subjects, Consent
+        reqIds.forEach((id) => {
+          if (document.getElementById(id).value.trim()) filled++;
+        });
+        if (document.querySelector('input[name="pBoard"]:checked')) filled++;
+        if (document.querySelectorAll('#pSubjectsGroup input:checked').length > 0) filled++;
+        if (document.getElementById("pConsent").checked) filled++;
+      } else {
+        const reqIds = [
+          "tFullName", "tWhatsapp", "tEmail", "tLocation", "tQualification",
+          "tExperience", "tStatus", "tAvailability", "tExpectedPay",
+          "tSignature", "tDate"
+        ];
+        total = reqIds.length + 4; // + Boards, Grades, Subjects, Consent
+        reqIds.forEach((id) => {
+          if (document.getElementById(id).value.trim()) filled++;
+        });
+        if (document.querySelectorAll('#tBoardsGroup input:checked').length > 0) filled++;
+        if (document.querySelectorAll('#tGradesGroup input:checked').length > 0) filled++;
+        if (document.querySelectorAll('#tSubjectsGroup input:checked').length > 0) filled++;
+        if (document.getElementById("tConsent").checked) filled++;
+      }
+
+      const pct = Math.min(100, Math.round((filled / total) * 100));
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressPct").textContent = pct + "%";
+    }
+
+    function getCheckedValues(containerId) {
+      return Array.from(document.querySelectorAll(`#${containerId} input:checked`)).map((el) => el.value);
+    }
+
+    function bindFormSubmissions() {
+      // PARENT FORM SUBMIT
+      document.getElementById("parentForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("pError");
+        errBox.classList.remove("show");
+
+        const boardEl = document.querySelector('input[name="pBoard"]:checked');
+        const subjects = getCheckedValues("pSubjectsGroup");
+        const mode = document.querySelector('input[name="pMode"]:checked').value;
+        const isHome = mode.toLowerCase().includes("home");
+
+        if (!e.target.checkValidity()) {
+          errBox.textContent = "Please complete all required fields marked with (*).";
+          errBox.classList.add("show");
+          const firstInvalid = e.target.querySelector(":invalid");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        if (!boardEl) {
+          errBox.textContent = "Please select the student's Education Board.";
+          errBox.classList.add("show");
+          return;
+        }
+        if (subjects.length === 0) {
+          errBox.textContent = "Please select at least one subject.";
+          errBox.classList.add("show");
+          return;
+        }
+
+        const studentName = document.getElementById("pStudentName").value.trim();
+        const refId = "VKA-STU-" + Date.now().toString().slice(-6);
+        const fullAddress = [
+          document.getElementById("pAddressLine").value.trim(),
+          document.getElementById("pArea").value.trim(),
+          document.getElementById("pCity").value.trim() + " - " + document.getElementById("pPincode").value.trim(),
+          document.getElementById("pLandmark").value.trim() ? "Landmark: " + document.getElementById("pLandmark").value.trim() : ""
+        ].filter(Boolean).join(", ");
+
+        const fields = {
+          "Reference ID": refId,
+          "Student Name": studentName,
+          "Class / Grade": document.getElementById("pClass").value,
+          "Education Board": boardEl.value,
+          "School Name": document.getElementById("pSchool").value.trim(),
+          "Residential Address": fullAddress,
+          "Learning Mode": mode,
+          ...(isHome
+            ? { "Home Tutor Preference": document.getElementById("pTutorPref").value }
+            : { "Online Device": document.getElementById("pDevice").value }),
+          "Subjects Enrolled": subjects.join(", "),
+          "Confirmed Days & Timings": document.getElementById("pTimings").value.trim(),
+          "Class Start Date": document.getElementById("pStartDate").value,
+          "Agreed Monthly Fee": "₹" + document.getElementById("pMonthlyFee").value,
+          "Parent / Guardian Name": document.getElementById("pParentName").value.trim(),
+          "Primary WhatsApp": document.getElementById("pWhatsapp").value.trim(),
+          "Alternate Mobile": document.getElementById("pAltPhone").value.trim() || "N/A",
+          "Email Address": document.getElementById("pEmail").value.trim() || "N/A",
+          "Learning Notes": document.getElementById("pNotes").value.trim() || "None",
+          "Fee Policy Agreement": "Agreed (Monthly fee before 3rd class each month)",
+          "Parent Digital Signature": document.getElementById("pSignature").value.trim(),
+          "Agreement Date": document.getElementById("pDate").value
+        };
+
+        await submitPayload({
+          btn: document.getElementById("pSubmitBtn"),
+          defaultBtnText: "Confirm Student Admission",
+          errBox,
+          subject: `Vidyakalvi Student Admission - ${studentName} (${mode})`,
+          fromName: "Vidyakalvi Academy — Parent Portal",
+          fields,
+          receiptTitle: "Student Enrollment Receipt",
+          receiptNote:
+            "<strong>Monthly Fee Reminder:</strong> Please pay monthly tuition fees <strong>before the 3rd class taken each month</strong> via UPI / Bank Transfer and share the screenshot on WhatsApp."
+        });
+      });
+
+      // TUTOR FORM SUBMIT
+      document.getElementById("tutorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("tError");
+        errBox.classList.remove("show");
+
+        const boards = getCheckedValues("tBoardsGroup");
+        const grades = getCheckedValues("tGradesGroup");
+        const subjects = getCheckedValues("tSubjectsGroup");
+        const mode = document.querySelector('input[name="tMode"]:checked').value;
+        const needsTravel = mode.toLowerCase().includes("home") || mode.toLowerCase().includes("both");
+
+        if (!e.target.checkValidity()) {
+          errBox.textContent = "Please complete all required fields marked with (*).";
+          errBox.classList.add("show");
+          const firstInvalid = e.target.querySelector(":invalid");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        if (boards.length === 0 || grades.length === 0 || subjects.length === 0) {
+          errBox.textContent = "Please select at least one Board, Class level, and Subject.";
+          errBox.classList.add("show");
+          return;
+        }
+
+        const tutorName = document.getElementById("tFullName").value.trim();
+        const refId = "VKA-TUT-" + Date.now().toString().slice(-6);
+
+        const fields = {
+          "Application ID": refId,
+          "Tutor Full Name": tutorName,
+          "WhatsApp / Mobile": document.getElementById("tWhatsapp").value.trim(),
+          "Email Address": document.getElementById("tEmail").value.trim(),
+          "Residential Area & City": document.getElementById("tLocation").value.trim(),
+          "Highest Qualification": document.getElementById("tQualification").value.trim(),
+          "Teaching Experience": document.getElementById("tExperience").value,
+          "Current Status": document.getElementById("tStatus").value,
+          "Preferred Teaching Mode": mode,
+          ...(needsTravel ? {
+            "Preferred Home Visit Areas": document.getElementById("tTravelAreas").value.trim() || "Not specified",
+            "Transport Availability": document.getElementById("tTransport").value
+          } : {}),
+          "Boards": boards.join(", "),
+          "Classes": grades.join(", "),
+          "Subjects": subjects.join(", "),
+          "Available Time Slots": document.getElementById("tAvailability").value.trim(),
+          "Expected Pay": document.getElementById("tExpectedPay").value.trim(),
+          "Teaching Background": document.getElementById("tBio").value.trim() || "N/A",
+          "Onboarding Guidelines": "Agreed",
+          "Tutor Digital Signature": document.getElementById("tSignature").value.trim(),
+          "Application Date": document.getElementById("tDate").value
+        };
+
+        await submitPayload({
+          btn: document.getElementById("tSubmitBtn"),
+          defaultBtnText: "Submit Tutor Application",
+          errBox,
+          subject: `Vidyakalvi Tutor Application - ${tutorName} (${mode})`,
+          fromName: "Vidyakalvi Academy — Tutor Portal",
+          fields,
+          receiptTitle: "Tutor Application Receipt",
+          receiptNote:
+            "<strong>Next Step:</strong> Our academic coordinator will review your profile and reach out on WhatsApp within 24–48 hours to schedule a short demo session."
+        });
+      });
+    }
+
+    async function submitPayload({ btn, defaultBtnText, errBox, subject, fromName, fields, receiptTitle, receiptNote }) {
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      try {
+        if (!isPreviewMode) {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject,
+              from_name: fromName,
+              ...fields
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.message || "Submission failed. Please try again.");
+          }
+        } else {
+          // Simulated brief delay in Preview Mode
+          await new Promise((r) => setTimeout(r, 450));
+        }
+
+        renderReceipt({ receiptTitle, receiptNote, fields });
+      } catch (err) {
+        errBox.textContent = err.message || "Network error. Please check your connection and try again.";
+        errBox.classList.add("show");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultBtnText;
+      }
+    }
+
+    function renderReceipt({ receiptTitle, receiptNote, fields }) {
+      document.getElementById("portalParents").classList.remove("active");
+      document.getElementById("portalTutors").classList.remove("active");
+      document.getElementById("progressWrap").style.display = "none";
+
+      const badge = document.getElementById("receiptBadge");
+      badge.textContent = isPreviewMode
+        ? "✓ Preview Receipt Generated (Connect Web3Forms Key to Email Gmail)"
+        : "✓ Submitted & Saved Successfully";
+
+      document.getElementById("receiptTitle").textContent = receiptTitle;
+      document.getElementById("receiptMeta").textContent =
+        "Vidyakalvi Academy (from Dizee Doodle) • Submitted on " + new Date().toLocaleString("en-IN");
+
+      const table = document.getElementById("receiptTable");
+      table.innerHTML = "";
+      Object.entries(fields).forEach(([k, v]) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        const td = document.createElement("td");
+        th.textContent = k;
+        td.textContent = v;
+        tr.appendChild(th);
+        tr.appendChild(td);
+        table.appendChild(tr);
+      });
+
+      document.getElementById("receiptNote").innerHTML = receiptNote;
+      document.getElementById("receiptView").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetToForm() {
+      const today = new Date().toISOString().split("T")[0];
+      if (activePortal === "parents") {
+        document.getElementById("parentForm").reset();
+        document.getElementById("pDate").value = today;
+        document.getElementById("pSigPreview").textContent = "Your signature";
+        document.getElementById("homeTuitionBox").classList.remove("show");
+        document.getElementById("onlineDeviceWrap").style.display = "block";
+      } else {
+        document.getElementById("tutorForm").reset();
+        document.getElementById("tDate").value = today;
+        document.getElementById("tSigPreview").textContent = "Your signature";
+        document.getElementById("tutorTravelBox").classList.remove("show");
+      }
+      switchPortal(activePortal, false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyPortalLink(portal, btnEl) {
+      const base = window.location.origin + window.location.pathname;
+      const link = `${base}#${portal}`;
+      navigator.clipboard.writeText(link).then(() => {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "Copied!";
+        setTimeout(() => { btnEl.textContent = orig; }, 1800);
+      }).catch(() => {
+        prompt("Copy this link:", link);
+      });
+    }
+  </script>
+</body>
+</html>
