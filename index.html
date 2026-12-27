@@ -540,7 +540,7 @@
     // ==================== CONFIG ====================
     const SUPABASE_URL = "https://lxjptzlqxlgsscluaekd.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_s-2yzaUVEz2F76VIFmVCrA_1h3RahUo";
-    const WEB3FORMS_ACCESS_KEY = "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE"; // Used for Parent Admissions only
+    const WEB3FORMS_ACCESS_KEY = "626b54f0-8837-4b63-bf7b-a27b200e1675"; // Used for Parent Admissions only
     // ================================================
 
     function switchTab(tab) {
@@ -782,11 +782,6 @@
     document.getElementById("parentForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       clearAlert("parentAlert");
-
-      if (WEB3FORMS_ACCESS_KEY.includes("PASTE_YOUR_")) {
-        showAlert("parentAlert", "error", "Portal setup incomplete: please paste your Web3Forms access key in index.html.");
-        return;
-      }
 
       const btn = document.getElementById("parentSubmitBtn");
       btn.disabled = true;
