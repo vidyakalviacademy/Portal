@@ -179,6 +179,107 @@
 
     .chip input { accent-color: var(--accent); width: 15px; height: 15px; }
 
+    /* Academy Rules & Digital Signature */
+    .rules-card {
+      background: var(--primary-light);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0 14px;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+
+    .rules-card h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .rules-card ul {
+      padding-left: 18px;
+    }
+
+    .rules-card li {
+      margin-bottom: 6px;
+    }
+
+    .rules-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .sig-wrap {
+      margin-bottom: 16px;
+    }
+
+    .sig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .sig-header label {
+      margin-bottom: 0;
+    }
+
+    .sig-clear-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sig-clear-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    #pSignaturePad {
+      width: 100%;
+      height: 145px;
+      background: #ffffff;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
     .hp-field {
       position: absolute;
       left: -9999px;
@@ -190,7 +291,7 @@
       width: 100%;
       padding: 14px;
       border: none;
-      border-radius: 12px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 1rem;
       font-weight: 800;
@@ -261,8 +362,31 @@
       gap: 12px;
     }
 
-    .receipt-list span:first-child { color: var(--muted); font-weight: 700; }
-    .receipt-list span:last-child { text-align: right; font-weight: 700; }
+    .receipt-list span:first-child { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .receipt-list span:last-child { text-align: right; font-weight: 700; word-break: break-word; }
+
+    .receipt-sig-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #86efac;
+    }
+
+    .receipt-sig-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .receipt-sig-img {
+      max-width: 240px;
+      max-height: 90px;
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 4px;
+      display: block;
+    }
 
     .receipt-actions {
       display: flex;
@@ -275,7 +399,7 @@
       flex: 1;
       min-width: 140px;
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 999px;
       border: 1.5px solid var(--accent);
       background: #fff;
       color: var(--accent);
@@ -315,8 +439,8 @@
 
     <!-- ==================== PARENT ADMISSION PORTAL (Web3Forms) ==================== -->
     <div id="panelParents" class="card">
-      <div class="section-title">Student Admission Enquiry</div>
-      <div class="section-desc">Fill in your requirements and our academic coordinator will contact you shortly.</div>
+      <div class="section-title">Student Admission Form</div>
+      <div class="section-desc">Fill in your details, review the fee &amp; class rules, and sign digitally to confirm your admission request.</div>
 
       <div id="parentAlert" class="alert"></div>
 
@@ -330,7 +454,7 @@
           </div>
           <div class="field">
             <label>WhatsApp / Mobile Number <span class="req">*</span></label>
-            <input type="tel" id="pPhone" required placeholder="10-digit mobile number" />
+            <input type="tel" id="pPhone" required placeholder="10-digit WhatsApp / mobile number" />
           </div>
         </div>
 
@@ -367,11 +491,43 @@
         </div>
 
         <div class="field">
-          <label>Area / Location &amp; Additional Notes</label>
-          <textarea id="pNotes" placeholder="Mention your area (for home tuition) or any specific goals"></textarea>
+          <label>Full Residential Address <span class="req">*</span></label>
+          <textarea id="pAddress" required placeholder="Door No., Street, Area / Landmark, City &amp; Pincode"></textarea>
         </div>
 
-        <button type="submit" id="parentSubmitBtn" class="submit-btn parent-btn">Submit Admission Enquiry</button>
+        <div class="field">
+          <label>Additional Notes (Optional)</label>
+          <textarea id="pNotes" placeholder="Specific learning goals, school name, or any preferences"></textarea>
+        </div>
+
+        <!-- Academy Rules & Fee Policy -->
+        <div class="rules-card">
+          <h4>VidyaKalvi Academy — Fee &amp; Class Rules</h4>
+          <ul>
+            <li><strong>Prepaid Monthly Fee:</strong> Monthly tuition fees must be paid in full <strong>before the 3rd class of every month</strong>.</li>
+            <li><strong>Class Pause Policy:</strong> If fees remain unpaid by the 3rd class, upcoming sessions will be temporarily paused until payment is cleared.</li>
+            <li><strong>Official Payments Only:</strong> All tuition fees must be paid strictly to the official <strong>VidyaKalvi Academy</strong> UPI / Bank account. Direct payments to tutors are not recognized.</li>
+            <li><strong>Attendance &amp; Discontinuation:</strong> Fees once paid are non-refundable. Inform at least 4 hours in advance to reschedule 1-on-1 sessions, and provide prior notice before discontinuing.</li>
+          </ul>
+        </div>
+
+        <!-- Mandatory Policy Consent -->
+        <label class="consent-row" for="pRulesAgree">
+          <input type="checkbox" id="pRulesAgree" required />
+          <span>I have read and agree to VidyaKalvi Academy's rules, including paying the monthly fee in full before the 3rd class of every month. <span class="req">*</span></span>
+        </label>
+
+        <!-- Digital Signature Pad -->
+        <div class="sig-wrap">
+          <div class="sig-header">
+            <label for="pSignaturePad">Parent / Guardian Digital Signature <span class="req">*</span></label>
+            <button type="button" class="sig-clear-btn" id="pClearSig">Clear</button>
+          </div>
+          <canvas id="pSignaturePad"></canvas>
+          <div class="sig-hint">Sign inside the box above using your finger (mobile) or mouse.</div>
+        </div>
+
+        <button type="submit" id="parentSubmitBtn" class="submit-btn parent-btn">Agree, Sign &amp; Submit Admission</button>
       </form>
 
       <div id="parentReceipt" class="receipt"></div>
@@ -543,6 +699,89 @@
     const WEB3FORMS_ACCESS_KEY = "626b54f0-8837-4b63-bf7b-a27b200e1675"; // Used for Parent Admissions only
     // ================================================
 
+    // ==================== SIGNATURE PAD ====================
+    const sigCanvas = document.getElementById("pSignaturePad");
+    const sigCtx = sigCanvas.getContext("2d");
+    const clearSigBtn = document.getElementById("pClearSig");
+    let isDrawing = false;
+    let hasSigned = false;
+    let sigInitialized = false;
+
+    function initSignatureCanvas(forceReset) {
+      const rect = sigCanvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      let prevData = null;
+      if (hasSigned && !forceReset) {
+        prevData = sigCanvas.toDataURL("image/png");
+      }
+
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      sigCanvas.width = Math.round(rect.width * ratio);
+      sigCanvas.height = Math.round(rect.height * ratio);
+      sigCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      sigCtx.lineWidth = 2.3;
+      sigCtx.lineCap = "round";
+      sigCtx.lineJoin = "round";
+      sigCtx.strokeStyle = "#0f172a";
+      sigInitialized = true;
+
+      if (prevData) {
+        const img = new Image();
+        img.onload = function () {
+          sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prevData;
+      }
+    }
+
+    function clearSignature() {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      hasSigned = false;
+    }
+
+    function getSigPoint(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      const src = e.touches && e.touches.length ? e.touches[0] : e;
+      return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+    }
+
+    function startSigDraw(e) {
+      if (!sigInitialized) initSignatureCanvas(true);
+      e.preventDefault();
+      isDrawing = true;
+      const pt = getSigPoint(e);
+      sigCtx.beginPath();
+      sigCtx.moveTo(pt.x, pt.y);
+      // Draw a dot in case of a quick tap/dot in signature
+      sigCtx.lineTo(pt.x + 0.1, pt.y + 0.1);
+      sigCtx.stroke();
+      hasSigned = true;
+    }
+
+    function moveSigDraw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pt = getSigPoint(e);
+      sigCtx.lineTo(pt.x, pt.y);
+      sigCtx.stroke();
+      hasSigned = true;
+    }
+
+    function endSigDraw() {
+      isDrawing = false;
+    }
+
+    sigCanvas.addEventListener("mousedown", startSigDraw);
+    sigCanvas.addEventListener("mousemove", moveSigDraw);
+    window.addEventListener("mouseup", endSigDraw);
+    sigCanvas.addEventListener("touchstart", startSigDraw, { passive: false });
+    sigCanvas.addEventListener("touchmove", moveSigDraw, { passive: false });
+    sigCanvas.addEventListener("touchend", endSigDraw);
+    clearSigBtn.addEventListener("click", clearSignature);
+    window.addEventListener("resize", () => initSignatureCanvas(false));
+
+    // ==================== TAB ROUTING ====================
     function switchTab(tab) {
       const isTutor = tab === "tutors";
       document.getElementById("panelParents").classList.toggle("hidden", isTutor);
@@ -552,6 +791,10 @@
       const btnT = document.getElementById("tabTutors");
       btnP.className = "tab-btn" + (isTutor ? "" : " active-parent");
       btnT.className = "tab-btn" + (isTutor ? " active-tutor" : "");
+
+      if (!isTutor) {
+        requestAnimationFrame(() => initSignatureCanvas(false));
+      }
 
       if (window.location.hash !== "#" + tab) {
         history.replaceState(null, "", "#" + tab);
@@ -567,8 +810,10 @@
       }
     }
     window.addEventListener("hashchange", initRoute);
+    window.addEventListener("load", () => initSignatureCanvas(false));
     initRoute();
 
+    // ==================== HELPERS ====================
     function cleanPhone(raw) {
       const digits = (raw || "").replace(/\D/g, "");
       return digits.length >= 10 ? digits.slice(-10) : digits;
@@ -604,16 +849,24 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderReceipt(containerId, title, codeLabel, rows, formId) {
+    function renderReceipt(containerId, title, codeLabel, rows, formId, signatureDataUrl) {
       const box = document.getElementById(containerId);
       const listItems = rows
         .map(([k, v]) => `<li><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></li>`)
         .join("");
 
+      const sigBlock = signatureDataUrl
+        ? `<div class="receipt-sig-box">
+             <div class="receipt-sig-label">Parent / Guardian Digital Signature (Fee &amp; Class Rules Accepted)</div>
+             <img src="${signatureDataUrl}" alt="Parent Digital Signature" class="receipt-sig-img" />
+           </div>`
+        : "";
+
       box.innerHTML = `
         <h2>${escapeHtml(title)}</h2>
         <div class="code-pill">${escapeHtml(codeLabel)}</div>
         <ul class="receipt-list">${listItems}</ul>
+        ${sigBlock}
         <div class="receipt-actions">
           <button type="button" class="btn-outline" onclick="window.print()">Save / Print Receipt</button>
           <button type="button" class="btn-outline" onclick="resetForm('${formId}', '${containerId}')">Submit Another</button>
@@ -626,6 +879,10 @@
 
     function resetForm(formId, receiptId) {
       document.getElementById(formId).reset();
+      if (formId === "parentForm") {
+        clearSignature();
+        requestAnimationFrame(() => initSignatureCanvas(true));
+      }
       document.getElementById(formId).classList.remove("hidden");
       document.getElementById(receiptId).style.display = "none";
     }
@@ -783,24 +1040,52 @@
       e.preventDefault();
       clearAlert("parentAlert");
 
+      const address = document.getElementById("pAddress").value.trim();
+      if (!address) {
+        showAlert("parentAlert", "error", "Please enter your full residential address.");
+        return;
+      }
+
+      if (!document.getElementById("pRulesAgree").checked) {
+        showAlert("parentAlert", "error", "Please agree to the VidyaKalvi Academy Fee & Class Rules before submitting.");
+        return;
+      }
+
+      if (!hasSigned) {
+        showAlert("parentAlert", "error", "Please add your digital signature in the signature box before submitting.");
+        return;
+      }
+
       const btn = document.getElementById("parentSubmitBtn");
       btn.disabled = true;
-      btn.textContent = "Submitting Enquiry...";
+      btn.textContent = "Submitting Admission...";
 
       const refId = "VKA-" + Math.floor(10000 + Math.random() * 90000);
+      const parentName = document.getElementById("pName").value.trim();
+      const signedAtIst = new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        dateStyle: "medium",
+        timeStyle: "short"
+      }) + " IST";
+      const signatureImage = sigCanvas.toDataURL("image/png");
+
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: "New VidyaKalvi Admission Enquiry — " + document.getElementById("pName").value.trim(),
+        subject: "New VidyaKalvi Admission Form — " + parentName,
         from_name: "VidyaKalvi Admission Portal",
         "Reference ID": refId,
-        "Parent / Student Name": document.getElementById("pName").value.trim(),
+        "Parent / Student Name": parentName,
         "WhatsApp / Mobile": document.getElementById("pPhone").value.trim(),
         "Email": document.getElementById("pEmail").value.trim() || "Not provided",
         "Grade / Age Group": document.getElementById("pGrade").value.trim(),
         "Preferred Format": document.getElementById("pFormat").value,
         "Subjects / Course": document.getElementById("pSubjects").value.trim(),
         "Preferred Time Slot": document.getElementById("pTiming").value.trim(),
-        "Area & Notes": document.getElementById("pNotes").value.trim() || "None"
+        "Full Residential Address": address,
+        "Additional Notes": document.getElementById("pNotes").value.trim() || "None",
+        "Fee & Class Rules Accepted": "Yes — Monthly tuition fee must be paid in full before the 3rd class of every month",
+        "Digital Signature": "Digitally Signed on Portal by " + parentName,
+        "Signed At": signedAtIst
       };
 
       try {
@@ -814,17 +1099,21 @@
         if (res.ok && result.success) {
           renderReceipt(
             "parentReceipt",
-            "Admission Enquiry Submitted!",
-            "Enquiry ID: " + refId,
+            "Admission Form Submitted!",
+            "Admission ID: " + refId,
             [
               ["Name", payload["Parent / Student Name"]],
               ["WhatsApp", payload["WhatsApp / Mobile"]],
               ["Grade", payload["Grade / Age Group"]],
               ["Format", payload["Preferred Format"]],
               ["Subjects", payload["Subjects / Course"]],
-              ["Time Slot", payload["Preferred Time Slot"]]
+              ["Time Slot", payload["Preferred Time Slot"]],
+              ["Address", address],
+              ["Fee Policy", "Agreed (Pay before 3rd class)"],
+              ["Signed At", signedAtIst]
             ],
-            "parentForm"
+            "parentForm",
+            signatureImage
           );
         } else {
           showAlert("parentAlert", "error", "Submission failed. Please try again.");
@@ -834,7 +1123,7 @@
         showAlert("parentAlert", "error", "Network error. Please check your connection and try again.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Submit Admission Enquiry";
+        btn.textContent = "Agree, Sign & Submit Admission";
       }
     });
   </script>
